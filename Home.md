@@ -7,6 +7,7 @@ This version of Open mHealth (omh) DSU allows a user to implicitly sign-up using
 ```` http
 /oauth/authorize?client_id={YOUR_CLIENT_ID}&response_type=code
 ````
+For example: ````https://lifestreams.smalldata.io/dsu/oauth/authorize?client_id=pamAndroidClient&response_type=code````
 * The page will take the user through Google Sign-In process. If the sign-in **succeeded**, the WebView will be redirected to the location:
 ```` http
 oauth://callback?code={OAUTH_CODE}
@@ -41,7 +42,7 @@ oauth://callback?error={ERROR_MSG}
 * You can also check the validity of an access token by send a GET request to ````/oauth/check_token?token={ACCESS_TOKEN}````
 
 # Upload Data to DSU
-* The access token granted in the last section should contain the "write_data_points" scope that allows the app to write data to DSU. The data write endpoint is at ````/resource/1.0.M1/dataPoints```` or ````/dataPoints````. An app can send a POST request to the endpoint with the following parameters:
+* The access token granted in the last section should contain the "write_data_points" scope that allows the app to write data to DSU. The data write endpoint is at ````/dsu/dataPoints```` (e.g. ````https://lifestreams.smalldata.io/dsu/dataPoints````). An app can send a POST request to the endpoint with the following parameters:
     * Headers
         * **Authorization**: "Bearer {ACCESS_TOKEN}".
     * Request Body should contains a data point conforming to the [OMH data point format](http://www.openmhealth.org/developers/schemas/). e.g.:
