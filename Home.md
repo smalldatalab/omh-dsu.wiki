@@ -10,10 +10,14 @@ There ae two ways to sign in DSU: 1) Using **One-time Authorization Code**, or 2
 * The DSU server's Google Client ID is: ````48636836762-9p082qvhat6ojtgnhn4najkmkuolaieu.apps.googleusercontent.com```` 
 * The scope in use is: ````email https://www.googleapis.com/auth/userinfo.profile````
 * Obtain the one-time authorization code following the instructions, and send a GET request to the following url relative to the root url of the DSU **(with Cookie enabled)**:
-````http
+```` http
 /auth/google?code=fromApp_{OBTAINED_AUTH_CODE}
 ````
-(For Example: ````https://lifestreams.smalldata.io/dsu/auth/google?code=fromApp_4/9EYtJysZFBjUm1r9408N-CSuF-Pg4-VIW3HzPAUgXj4.Ug2yEoFCd54UgtL038sCVnsxIJ3ykwI````)
+For Example: 
+```` http
+https://lifestreams.smalldata.io/dsu/auth/google?code=fromApp_4/9EYtJysZFBjUm1r9408N-CSuF-Pg4-VIW3HzPAUgXj4.Ug2yEoFCd54UgtL038sCVnsxIJ3ykwI
+````
+
 * If the above request succeeded, you should be redirected to the root url of the dsu. If you are instead redirected to the Google Authorization page, it means something went wrong.
 * Send a **GET** request to the following url to obtain a auth code for DSU. Remember to disable the **Follow-Redirection** in your HttpClient as we need to intercept the dsu auth code:
 ```` http
