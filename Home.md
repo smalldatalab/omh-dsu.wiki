@@ -3,6 +3,36 @@ This version of Open mHealth (omh) DSU allows a user to implicitly sign-up using
 # User Sign-In and OAuth Procedure
 There ae two ways to sign in DSU: 1) Using **One-time Authorization Code**, or 2) **WebView-based** Sign-In. Both ways are introduced below. However, The former one is preferred as it does not require the user to enter their Google account name and password.
 
+## Sign-In Using One-time Authorization Code (Simpler Way!)
+* This sign-in procedure signs in the DSU using the **One-Time Authorization Code** returned by Google. An example code snippet for Android is available at [here](https://gist.github.com/changun/cb34a82e909e12adfb43).
+* The app should connect to the Google Sign-In API and enable the **Server-side API access** following the instructions: [iOS](https://developers.google.com/+/mobile/ios/sign-in#enable_server-side_api_access_for_your_app), [Android](https://developers.google.com/+/mobile/android/sign-in#enable_server-side_api_access_for_your_app).
+* The DSU server's Google Client ID is: ````48636836762-9p082qvhat6ojtgnhn4najkmkuolaieu.apps.googleusercontent.com```` 
+* The scope in use is: ````email https://www.googleapis.com/auth/userinfo.profile````
+* Obtain the one-time authorization code following the instructions, and send a GET request to the following url relative to the root url of the DSU:
+```` http
+/google-signin?code=fromApp_{OBTAINED_AUTH_CODE}&client_id={YOUR_DSU_CLIENT_ID}
+````
+**and with header:**
+  * **Authorization**: "Basic {Base64-Encoded CLIENT_ID:CLIENT_SECRET}". For example, a client whose ID = "android-app" and Secret = "secret" should set the header as *"Basic YW5kcm9pZC1hcHA6c2VjcmV0"*
+
+For Example,
+```` http
+https://lifestreams.smalldata.io/dsu/google-signin?code=fromApp_4/9EYtJysZFBjUm1r9408N-CSuF-Pg4-VIW3HzPAUgXj4.Ug2yEoFCd54UgtL038sCVnsxIJ3ykwI&client_id=android-app
+````
+
+
+* The DSU will return the access token in JSON as follows:
+```` json
+{
+    "access_token": "ceb1c6de-ab22-473e-8e3f-65879fa5053b",
+    "token_type": "bearer",
+    "refresh_token": "72ef37d2-0220-4579-b675-539b8fd90297",
+    "expires_in": 43199,
+    "scope": "write_data_points"
+}
+````
+* Store the access token and refresh token at somewhere as it is needed in uploading data to DSU. 
+
 
 ## Sign-In Using One-time Authorization Code
 * This sign-in procedure signs in the DSU using the **One-Time Authorization Code** returned by Google. An example code snippet for Android is available at [here](https://gist.github.com/changun/cb34a82e909e12adfb43).
