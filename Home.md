@@ -14,7 +14,7 @@ There ae two ways to sign in DSU: 1) Using **One-time Authorization Code**, or 2
 /google-signin?code=fromApp_{OBTAINED_AUTH_CODE}&client_id={YOUR_DSU_CLIENT_ID}
 ````
 **with header:**
-  * **Authorization**: "Basic {Base64-Encoded YOUR_DSU_CLIENT_ID:YOUR_DSU_CLIENT_SECRET}". Note that the client ID here is the app's client ID **granted by the DSU**, not the app's google client id. Same for the client secret.  The "client_id:client_secret" part of the header should be encoded in Base64. For example, a client whose ID = "android-app" and Secret = "secret" should set the header as *"Basic YW5kcm9pZC1hcHA6c2VjcmV0"*
+  * **Authorization**: ````Basic {Base64-Encoded YOUR_DSU_CLIENT_ID:YOUR_DSU_CLIENT_SECRET}```` . Note that the client ID here is the app's client ID **granted by the DSU**, not the app's google client id. Same for the client secret.  The "client_id:client_secret" part of the header should be encoded in Base64. For example, a client whose ID = "android-app" and Secret = "secret" should set the header as *"Basic YW5kcm9pZC1hcHA6c2VjcmV0"*
 
 For Example,
 ```` http
