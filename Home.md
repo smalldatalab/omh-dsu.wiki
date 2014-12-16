@@ -5,13 +5,13 @@ This version of Open mHealth DSU allows a user to sign-in using his/her Google a
      ![Google Sign-In Button](https://developers.google.com/+/images/branding/sign-in-buttons/Red-signin_Long_base_44dp.png)
 * When user clicks the button, sign the user into DSU. There are two ways to implement DSU sign-in: 1) Using **One-time Authorization Code**, or 2) Using **WebView-based** Sign-In. The former is usually preferred since it does not require the user to enter their Google account name and password, and is the safest. Both of these approaches are describe below:
 
-## Sign-In Using One-time Authorization Code
-* The following guide describes the procedure of signing in the DSU using the **One-Time Authorization Code** returned by Google API on the phone.
-* The app should connect to the Google API on the phone and obtain a One-Time Auth Code for **Server-side API access**. Please follow the instructions for your platform: [iOS](https://developers.google.com/+/mobile/ios/sign-in#enable_server-side_api_access_for_your_app), [Android](https://developers.google.com/+/mobile/android/sign-in#enable_server-side_api_access_for_your_app).
-* You will need both your own app's google client id and the **DSU's google client id** when obtaining the code (the app's client id is optional in Android, but is required in iOS):
+## Sign-In Using One-Time Authorization Code
+* The following guide describes the procedure of signing in the DSU using the **One-Time Authorization Code** returned by Google API.
+* The app should connect to the Google API and obtain an One-Time Auth Code for **Server-side API access**. Please follow the instructions for your platform: [iOS](https://developers.google.com/+/mobile/ios/sign-in#enable_server-side_api_access_for_your_app), [Android](https://developers.google.com/+/mobile/android/sign-in#enable_server-side_api_access_for_your_app).
+* You will need both **your own app's google client id** and the **DSU's google client id** when obtaining the code (the app's client id is optional in Android, but is required in iOS):
   * The test DSU server's Google Client ID is: ````48636836762-mulldgpmet2r4s3f16s931ea9crcc64m.apps.googleusercontent.com```` 
   * The scope in use is: ````email https://www.googleapis.com/auth/userinfo.profile````
-* Obtain the one-time authorization code following the instructions, and send a GET request to the following url (relative to the root url of the DSU):
+* Obtain the one-time authorization code following the instructions, and send a GET request to the following endpoint on DSU (relative to the root url of the DSU):
 ```` http
 /google-signin?code=fromApp_{OBTAINED_AUTH_CODE}&client_id={YOUR_DSU_CLIENT_ID}
 ````
@@ -19,10 +19,9 @@ This version of Open mHealth DSU allows a user to sign-in using his/her Google a
   * **Authorization**: 
 ````Basic {Base64-Encoded YOUR_DSU_CLIENT_ID:YOUR_DSU_CLIENT_SECRET}````. 
 
+* Note that the client ID here is the app's client ID **granted by the DSU**, not the app's google client id you used in obtaining the One-Time Auth Code. Same for the client secret.  The "client_id:client_secret" part of the Authorization header should be encoded in Base64. For example, for client ID: "android-app" and client secret: "secret", the header should be *"Basic YW5kcm9pZC1hcHA6c2VjcmV0"*
 
-* Note that the client ID here is the app's client ID **granted by the DSU**, not the app's google client id. Same for the client secret.  The "client_id:client_secret" part of the header should be encoded in Base64. For example, a client whose ID = "android-app" and Secret = "secret" should set the header as *"Basic YW5kcm9pZC1hcHA6c2VjcmV0"*
-
-For Example,
+The request should look something like this:
 ```` http
 GET /dsu/google-signin?code=fromApp_12345678&client_id=org.example.client HTTP/1.1
 Host: lifestreams.smalldata.io
