@@ -1,15 +1,15 @@
-This version of Open mHealth (omh) DSU allows a user to implicitly sign-up using Google Identity, and allows an app, authenticated through OAuth, to write data to it. The following guide goes through the necessary process for a mobile app (referred to as "app" below) to integrate with the DSU. A mobile app will need an OAuth Client ID and Secret to interact with the DSU. Please consult the DSU admin if you haven't got one. A running DSU instance is available at https://lifestreams.smalldata.io/dsu/ for testing.
+This version of Open mHealth DSU allows a user to sign-in using his/her Google account, and allows an app, authenticated through OAuth, to upload data. The following guide goes through the necessary process for a mobile app (referred to as "app" below) to integrate with the DSU. A mobile app will need an OAuth Client ID and Secret to interact with the DSU. Please consult the DSU admin if you haven't got one yet. A running DSU instance is available at https://lifestreams.smalldata.io/dsu/ for testing.
 
-# User Sign-In and OAuth Procedure
-There ae two ways to sign in DSU: 1) Using **One-time Authorization Code**, or 2) **WebView-based** Sign-In. Both ways are introduced below. However, The former one is preferred as it does not require the user to enter their Google account name and password.
+# Mobile User Sign-In and OAuth Procedure
+There are two ways to sign in DSU: 1) Using **One-time Authorization Code**, or 2) **WebView-based** Sign-In. The former is usually preferred as it does not require the user to enter their Google account name and password, and is the safest.
 
-## Sign-In Using One-time Authorization Code (Simpler Way!)
-* This sign-in procedure signs in the DSU using the **One-Time Authorization Code** returned by the Google API on the phone. An example code snippet for Android is available at [here](https://gist.github.com/changun/cb34a82e909e12adfb43).
-* The app should connect to the Google API on the phone and obtain a One-Time Auth Code for **Server-side API access** following the instructions: [iOS](https://developers.google.com/+/mobile/ios/sign-in#enable_server-side_api_access_for_your_app), [Android](https://developers.google.com/+/mobile/android/sign-in#enable_server-side_api_access_for_your_app).
-* You will need both the app's google client id and the **DSU's client id** in obtaining the code (the app's client id is optional in Android, but is required in iOS):
-  * The DSU server's Google Client ID is: ````48636836762-mulldgpmet2r4s3f16s931ea9crcc64m.apps.googleusercontent.com```` 
+## Sign-In Using One-time Authorization Code
+* The following guide describe the procedure of signing in the DSU using the **One-Time Authorization Code** returned by Google API on the phone.
+* The app should connect to the Google API on the phone and obtain a One-Time Auth Code for **Server-side API access**. Please follow the instructions for your platform: [iOS](https://developers.google.com/+/mobile/ios/sign-in#enable_server-side_api_access_for_your_app), [Android](https://developers.google.com/+/mobile/android/sign-in#enable_server-side_api_access_for_your_app).
+* You will need both your own app's google client id and the **DSU's google client id** when obtaining the code (the app's client id is optional in Android, but is required in iOS):
+  * The test DSU server's Google Client ID is: ````48636836762-mulldgpmet2r4s3f16s931ea9crcc64m.apps.googleusercontent.com```` 
   * The scope in use is: ````email https://www.googleapis.com/auth/userinfo.profile````
-* Obtain the one-time authorization code following the instructions, and send a GET request to the following url relative to the root url of the DSU:
+* Obtain the one-time authorization code following the instructions, and send a GET request to the following url (relative to the root url of the DSU):
 ```` http
 /google-signin?code=fromApp_{OBTAINED_AUTH_CODE}&client_id={YOUR_DSU_CLIENT_ID}
 ````
@@ -22,52 +22,12 @@ There ae two ways to sign in DSU: 1) Using **One-time Authorization Code**, or 2
 
 For Example,
 ```` http
-https://lifestreams.smalldata.io/dsu/google-signin?code=fromApp_4/9EYtJysZFBjUm1r9408N-CSuF-Pg4-VIW3HzPAUgXj4.Ug2yEoFCd54UgtL038sCVnsxIJ3ykwI&client_id=android-app
+GET /dsu/google-signin?code=fromApp_12345678&client_id=org.example.client HTTP/1.1
+Host: lifestreams.smalldata.io
+Authorization: Basic YW5kcm9pZC1hcHA6c2VjcmV0
 ````
 
 
-* The DSU will return the access token in JSON as follows:
-```` json
-{
-    "access_token": "ceb1c6de-ab22-473e-8e3f-65879fa5053b",
-    "token_type": "bearer",
-    "refresh_token": "72ef37d2-0220-4579-b675-539b8fd90297",
-    "expires_in": 43199,
-    "scope": "write_data_points"
-}
-````
-* Store the access token and refresh token at somewhere as it is needed in uploading data to DSU. 
-
-
-## Sign-In Using One-time Authorization Code
-* This sign-in procedure signs in the DSU using the **One-Time Authorization Code** returned by Google. An example code snippet for Android is available at [here](https://gist.github.com/changun/cb34a82e909e12adfb43).
-* The app should connect to the Google Sign-In API and enable the **Server-side API access** following the instructions: [iOS](https://developers.google.com/+/mobile/ios/sign-in#enable_server-side_api_access_for_your_app), [Android](https://developers.google.com/+/mobile/android/sign-in#enable_server-side_api_access_for_your_app).
-* The DSU server's Google Client ID is: ````48636836762-9p082qvhat6ojtgnhn4najkmkuolaieu.apps.googleusercontent.com```` 
-* The scope in use is: ````email https://www.googleapis.com/auth/userinfo.profile````
-* Obtain the one-time authorization code following the instructions, and send a GET request to the following url relative to the root url of the DSU **(with Cookie enabled)**:
-```` http
-/auth/google?code=fromApp_{OBTAINED_AUTH_CODE}
-````
-For Example: 
-```` http
-https://lifestreams.smalldata.io/dsu/auth/google?code=fromApp_4/9EYtJysZFBjUm1r9408N-CSuF-Pg4-VIW3HzPAUgXj4.Ug2yEoFCd54UgtL038sCVnsxIJ3ykwI
-````
-
-* If the above request succeeded, you should be redirected to the root url of the dsu. If you are instead redirected to the Google Authorization page, it means something went wrong.
-* Send a **GET** request to the following url to obtain a auth code for DSU. Remember to disable the **Follow-Redirection** in your HttpClient as we need to intercept the dsu auth code:
-```` http
-/oauth/authorize?client_id={YOUR_DSU_CLIENT_ID}&response_type=code
-````
-* Check the **Location** header in the response, it should be something like:
-```` http
-oauth://callback#code={DSU_AUTH_CODE}
-````
-* Finally, extract the DSU_AUTH_CODE from the uri and exchange the auth code for the **access token** by sending a **POST** request to ````/oauth/token```` with the following parameters:
-    * Headers
-        * **Authorization**: "Basic {Base64-Encoded CLIENT_ID:CLIENT_SECRET}". For example, a client whose ID = "android-app" and Secret = "secret" should set the header as *"Basic YW5kcm9pZC1hcHA6c2VjcmV0"*
-    * POST Parameters
-        * **code**: the returned DSU Auth code.
-        * **grant_type**: should always be *"authorization_code"*.
 * The DSU will return the access token in JSON as follows:
 ```` json
 {
@@ -163,4 +123,4 @@ oauth://callback?error={ERROR_MSG}
         }
         ````
 * If the write succeeded, the dsu will respond with Status Code 201 (Created)
-* If there is a conflict in data point id. Status Code 419 (Conflict) will be responded.
+* If there is a conflict in data point id. Status Code 409 (Conflict) will be responded.
