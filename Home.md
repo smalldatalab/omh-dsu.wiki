@@ -1,10 +1,12 @@
 This version of Open mHealth DSU allows a user to sign-in using his/her Google account, and allows an app, authenticated through OAuth, to upload data. The following guide goes through the necessary process for a mobile app (referred to as "app" below) to integrate with the DSU. A mobile app will need an OAuth Client ID and Secret to interact with the DSU. Please consult the DSU admin if you haven't got one yet. A running DSU instance is available at https://lifestreams.smalldata.io/dsu/ for testing.
 
 # Mobile User Sign-In and OAuth Procedure
-There are two ways to sign in DSU: 1) Using **One-time Authorization Code**, or 2) **WebView-based** Sign-In. The former is usually preferred as it does not require the user to enter their Google account name and password, and is the safest.
+* Once the app is installed, the app should prompt the user with a view containing a "Sign in with Google" button (you can choose the style/size that fit the app at [Google Branding Guide](https://developers.google.com/+/branding-guidelines)):
+     ![Google Sign-In Button](https://developers.google.com/+/images/branding/sign-in-buttons/Red-signin_Long_base_44dp.png)
+* When user clicks the button, sign the user into DSU. There are two ways to implement DSU sign-in: 1) Using **One-time Authorization Code**, or 2) Using **WebView-based** Sign-In. The former is usually preferred since it does not require the user to enter their Google account name and password, and is the safest. Both of these approaches are describe below:
 
 ## Sign-In Using One-time Authorization Code
-* The following guide describe the procedure of signing in the DSU using the **One-Time Authorization Code** returned by Google API on the phone.
+* The following guide describes the procedure of signing in the DSU using the **One-Time Authorization Code** returned by Google API on the phone.
 * The app should connect to the Google API on the phone and obtain a One-Time Auth Code for **Server-side API access**. Please follow the instructions for your platform: [iOS](https://developers.google.com/+/mobile/ios/sign-in#enable_server-side_api_access_for_your_app), [Android](https://developers.google.com/+/mobile/android/sign-in#enable_server-side_api_access_for_your_app).
 * You will need both your own app's google client id and the **DSU's google client id** when obtaining the code (the app's client id is optional in Android, but is required in iOS):
   * The test DSU server's Google Client ID is: ````48636836762-mulldgpmet2r4s3f16s931ea9crcc64m.apps.googleusercontent.com```` 
@@ -42,9 +44,7 @@ Authorization: Basic YW5kcm9pZC1hcHA6c2VjcmV0
 
 
 ## Sign-In Using WebView
-* Once the app is installed, the app should prompt the user with a view containing a "Sign in with Google" button (you can choose the style/size that fit the app at [Google Branding Guide](https://developers.google.com/+/branding-guidelines)):
-     ![Google Sign-In Button](https://developers.google.com/+/images/branding/sign-in-buttons/Red-signin_Long_base_44dp.png)
-* When user clicks the button, create a **WebView** pointing to the following url (relative to the root URL of the DSU):
+* When user clicks the "Sign-In with Google" button, create a **WebView** pointing to the following url (relative to the root URL of the DSU):
 ```` http
 /oauth/authorize?client_id={YOUR_CLIENT_ID}&response_type=code
 ````
