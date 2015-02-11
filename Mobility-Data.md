@@ -1,9 +1,8 @@
-# Mobility Summary Data
+## Summary Data
    * A typical mobility summary data point will look like as follow:
 
      ```javascript
 {
-          "_class" : "org.openmhealth.dsu.domain.DataPoint",
           "user_id" : "google:1169870929889876212",
           "header" : {
                     "_id" : "Mobility-Daily-Summary-google:1169870929889876212-2015-01-10",
@@ -40,3 +39,6 @@
 ```
    * Most feilds are self-explaining. However, the home, time leave/return time, and time_not_at_home features are not always available if the algorithm can't tell the home location from the data.
    * You should use the coverage field to filter out inaccurate information. For example, when the coverage is lower than 60%, many fields' information tend to be inaccurate.
+
+## Segments Data
+* To be completed 
