@@ -1,4 +1,4 @@
-This version of Open mHealth DSU allows a user to sign-in using his/her Google account, and allows an app, authenticated through OAuth, to upload data. The following guide goes through the necessary process for a mobile app (referred to as "app" below) to integrate with the DSU. A mobile app will need an OAuth Client ID and Secret to interact with the DSU. Please consult the DSU admin if you haven't got one yet. A running DSU instance is available at https://lifestreams.smalldata.io/dsu/ for testing.
+This version of Open mHealth DSU allows users to sign-in using their Google account, and allows an app, authenticated through OAuth, to upload or query data. This wiki page goes through the necessary process for a mobile app (referred to as "app" below) to integrate with the DSU. A mobile app will need an OAuth Client ID and Secret to interact with the DSU. Please consult the DSU admin if you haven't got one already. A running DSU instance is available at https://lifestreams.smalldata.io/dsu/ for testing.
 
 # Mobile User Sign-In and OAuth Procedure
 * Once the app is installed, the app should prompt the user with a view containing a "Sign in with Google" button (you can choose the style/size that fit the app at [Google Branding Guide](https://developers.google.com/+/branding-guidelines)):
@@ -123,3 +123,89 @@ oauth://callback?error={ERROR_MSG}
         ````
 * If the write succeeded, the dsu will respond with Status Code 201 (Created)
 * If there is a conflict in data point id. Status Code 409 (Conflict) will be responded.
+
+# Query Data Points
+* The data read endpoint is at ````/dsu/dataPoints```` (e.g. ````https://lifestreams.smalldata.io/dsu/dataPoints````). An app can send a GET request to query the data points of a specific schema with the following parameters. Note that the results are always ordered by the *createion_date_time*:
+    * Headers
+        * **Authorization**: "Bearer {ACCESS_TOKEN}".
+    * GET Parameters
+        * **schema_namespace**: the namespace of the schema (e.g. "omh")
+        * **schema_name**: the name of the schema (e.g. "physical-activity")
+        * **schema_version**: the schema version (e.g. "1.0")
+        * **created_on_or_after** (optional): an ISO8601 datetime
+        * **created_before** (optional): an ISO8601 datetime
+        * **skip** (optional): Number of records to skip
+        * **limit** (optional, default=100): Maximun number of records to return
+* Sample query results
+```json
+[
+  {
+    "header": {
+      "id": "foo1",
+      "schema_id": {
+        "namespace": "omh",
+        "name": "physical-activity",
+        "version": {
+          "major": 1,
+          "minor": 0,
+          "qualifier": {
+            "present": false
+          }
+        }
+      },
+      "creation_date_time": "2013-02-05T07:25Z",
+      "acquisition_provenance": {
+        "present": true
+      }
+    },
+    "body": {
+      "activity_name": "walking",
+      "distance": {
+        "value": 1.5,
+        "unit": "mi"
+      },
+      "reported_activity_intensity": "moderate",
+      "effective_time_frame": {
+        "time_interval": {
+          "date": "2013-02-05",
+          "part_of_day": "morning"
+        }
+      }
+    }
+  },
+  {
+    "header": {
+      "id": "foo12",
+      "schema_id": {
+        "namespace": "omh",
+        "name": "physical-activity",
+        "version": {
+          "major": 1,
+          "minor": 0,
+          "qualifier": {
+            "present": false
+          }
+        }
+      },
+      "creation_date_time": "2013-02-04T23:25Z",
+      "acquisition_provenance": {
+        "present": true
+      }
+    },
+    "body": {
+      "activity_name": "walking",
+      "distance": {
+        "value": 1.5,
+        "unit": "mi"
+      },
+      "reported_activity_intensity": "moderate",
+      "effective_time_frame": {
+        "time_interval": {
+          "date": "2013-02-05",
+          "part_of_day": "morning"
+        }
+      }
+    }
+  }
+]
+```
