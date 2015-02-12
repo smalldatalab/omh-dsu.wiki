@@ -76,6 +76,40 @@ oauth://callback?error={ERROR_MSG}
 ````
 * Store the access token and refresh token at somewhere as it is needed in uploading data to DSU. 
 
+# Web Application Sign-In and OAuth Procedure
+*  If you are building a web app, before you proceed, please let the DSU admin know the URL where your web app would like to receive the authorization code (i.e. the redirect_url of your app. localhost is fine). The DSU will redirect the user back to that URL with the authorization code appended, which you can use to exchange for the access token.
+
+* Redirect users to the following url (relative to the root URL of the DSU):
+```` http
+/oauth/authorize?client_id={YOUR_CLIENT_ID}&response_type=code
+````
+For example: ````https://lifestreams.smalldata.io/dsu/oauth/authorize?client_id=webApp1&response_type=code````
+* The page will take the user through Google Sign-In process. If the sign-in **succeeded**, the user will be redirected to the location:
+```` http
+https://{YOUR_REDIRECT_URL}?code={OAUTH_CODE}
+````
+, or if the sign-in **failed**, to the location: 
+```` http
+https://{YOUR_REDIRECT_URL}?error={ERROR_MSG}
+````
+* When the sign-in succeeded, the app can exchange the code for an **access token** by sending a **POST** request to ````/oauth/token```` with the following parameters:
+    * Headers
+        * **Authorization**: "Basic {Base64-Encoded CLIENT_ID:CLIENT_SECRET}". For example, a client whose ID = "android-app" and Secret = "secret" should set the header as *"Basic YW5kcm9pZC1hcHA6c2VjcmV0"*
+    * POST Parameters
+        * **code**: the returned OAuth code.
+        * **grant_type**: should always be *"authorization_code"*.
+* The DSU will return the access token in JSON as follows:
+```` json
+{
+    "access_token": "ceb1c6de-ab22-473e-8e3f-65879fa5053b",
+    "token_type": "bearer",
+    "refresh_token": "72ef37d2-0220-4579-b675-539b8fd90297",
+    "expires_in": 43199,
+    "scope": "write_data_points"
+}
+````
+* Store the access token and refresh token at somewhere as it is needed in uploading data to DSU. 
+
 # Refresh Access Token and Check Token
 * If the token expired, the app can **refresh** the token by sending a POST request to ````/oauth/token```` with the following parameters:
     * Headers
