@@ -97,7 +97,7 @@
 	}
 	```
 ## Daily Summary
-   * After generating the mobility segments, the DPU will further summarize these segments and generate a mobility summary for each day's data.
+   * After generating the mobility segments, the DPU will further summarize these segments into mobility summaries for each day.
    * A typical mobility summary data point will look like the sample below. Most fields are self-explaining. However, the home, time leave/return time, and time_not_at_home features are not always available if the algorithm can't tell the home location from the data.
    * You should use the **coverage** field to filter out inaccurate information. For example, when the coverage is lower than 60%, many fields' information tend to be inaccurate.
 
