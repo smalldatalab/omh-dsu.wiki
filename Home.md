@@ -41,7 +41,7 @@ Authorization: Basic YW5kcm9pZC1hcHA6c2VjcmV0
     "scope": "write_data_points"
 }
 ````
-* Store the access token and refresh token at somewhere as it is needed in uploading data to DSU. 
+* Store the access token and refresh token at somewhere as it is needed in query/uploading data to DSU. 
 
 
 ## Sign-In Using WebView
@@ -74,7 +74,7 @@ oauth://callback?error={ERROR_MSG}
     "scope": "write_data_points"
 }
 ````
-* Store the access token and refresh token at somewhere as it is needed in uploading data to DSU. 
+* Store the access token and refresh token at somewhere as it is needed in query/uploading data to DSU. 
 
 # Web Application Sign-In and OAuth Procedure
 *  If you are building a web app, before you proceed, please let the DSU admin know the URL where your web app would like to receive the authorization code (i.e. the redirect_url of your app. localhost is fine). The DSU will redirect the user back to that URL with the authorization code appended, which you can use to exchange for the access token.
@@ -108,7 +108,7 @@ https://{YOUR_REDIRECT_URL}?error={ERROR_MSG}
     "scope": "write_data_points"
 }
 ````
-* Store the access token and refresh token at somewhere as it is needed in uploading data to DSU. 
+* Store the access token and refresh token at somewhere as it is needed in query/uploading data to DSU. 
 
 # Refresh Access Token and Check Token
 * If the token expired, the app can **refresh** the token by sending a POST request to ````/oauth/token```` with the following parameters:
