@@ -245,3 +245,15 @@ https://{YOUR_REDIRECT_URL}?error={ERROR_MSG}
   }
 ]
 ```
+# Common Data Streams:
+* The following are the schema IDs of data streams currently available in the DSU in *namespace*:*name*:*version* format
+   * Mobility (Processed Data)
+      * **Mobility Daily Summary** cornell:mobility-daily-summary:1.0
+      * **Mobility Daily Segments** cornell:mobility-daily-segments:1.0
+   * Mobility (Raw Sensor Data)
+      * **Android Mobility Sensor Data** omh:mobility:1.0
+      * **Android Location Sensor Data** omh:location:1.0
+      * **iOS Sensor Data** cornell:mobility-stream-iOS:1.0
+   * PAM
+      * **iOS PAM** cornell:photographic-affect-meter-scores:1.0
+      * **Android PAM** omh:pam:1.0
