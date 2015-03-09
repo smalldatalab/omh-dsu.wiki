@@ -8,9 +8,9 @@ This version of Open mHealth DSU allows users to sign-in using their Google acco
    * 2) Using **One-time Authorization Code**
    * 3) Using **WebView-based** Sign-In. The former is usually preferred since it does not require the user to enter their Google account name and password, and is the safest. Both of these approaches are described below:
 
-## Sign-In Using Google Access Token (recommended way)
+## Sign-In Using Google Access Token (**recommended**)
 * The following guide describes the procedure of signing in the DSU using the **Google Access Token** returned by Google API.
-* The app should connect to the Google API and obtain the access token for the "email" scope.
+* The app should connect to the Google API and obtain the access token for the ***"email"*** scope. Please follow the instructions of your platform: [iOS](https://developers.google.com/+/mobile/ios/sign-in), [Android](https://developers.google.com/+/mobile/android/sign-in)
 * Send a POST request to the following endpoint on DSU (relative to the root url of the DSU):
 ```` http
 /google-signin
@@ -21,8 +21,6 @@ This version of Open mHealth DSU allows users to sign-in using their Google acco
   * **google_access_token**: Google access token
 
 * Note that the client ID here is the app's DSU client ID/secret **granted by the DSU**, not the app's google client id. 
-
-
 
 * The DSU will return the access token in JSON as follows:
 ```` json
