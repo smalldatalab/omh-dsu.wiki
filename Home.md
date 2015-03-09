@@ -4,8 +4,40 @@ This version of Open mHealth DSU allows users to sign-in using their Google acco
 * Once the app is installed, the app should prompt the user with a view containing a "Sign in with Google" button (you can choose the style/size that fit the app at [Google Branding Guide](https://developers.google.com/+/branding-guidelines)):
      ![Google Sign-In Button](https://developers.google.com/+/images/branding/sign-in-buttons/Red-signin_Long_base_44dp.png)
 * When user clicks the button, sign the user into DSU. There are two ways to implement DSU sign-in: 
-   * 1) Using **One-time Authorization Code**
-   * 2) Using **WebView-based** Sign-In. The former is usually preferred since it does not require the user to enter their Google account name and password, and is the safest. Both of these approaches are described below:
+   * 1) Using **Google Access Token**
+   * 2) Using **One-time Authorization Code**
+   * 3) Using **WebView-based** Sign-In. The former is usually preferred since it does not require the user to enter their Google account name and password, and is the safest. Both of these approaches are described below:
+
+## Sign-In Using Google Access Token (recommended way)
+* The following guide describes the procedure of signing in the DSU using the **Google Access Token** returned by Google API.
+* The app should connect to the Google API and obtain the access token for the "email" scope.
+* Send a POST request to the following endpoint on DSU (relative to the root url of the DSU):
+```` http
+/google-signin
+````
+* **with the form parameters:**
+  * **client_id**:  Your DSU Client ID
+  * **client_secret**: Your DSU Client Secret 
+  * **google_access_token**: Google access token
+
+* Note that the client ID here is the app's DSU client ID/secret **granted by the DSU**, not the app's google client id. 
+
+
+
+* The DSU will return the access token in JSON as follows:
+```` json
+{
+    "access_token": "ceb1c6de-ab22-473e-8e3f-65879fa5053b",
+    "token_type": "bearer",
+    "refresh_token": "72ef37d2-0220-4579-b675-539b8fd90297",
+    "expires_in": 43199,
+    "scope": "write_data_points"
+}
+````
+* Store the access token and refresh token at somewhere as it is needed in query/uploading data to DSU. 
+
+
+
 
 ## Sign-In Using One-Time Authorization Code
 * The following guide describes the procedure of signing in the DSU using the **One-Time Authorization Code** returned by Google API.
