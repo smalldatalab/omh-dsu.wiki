@@ -15,12 +15,12 @@ The first approach is usually preferred for its simplicity. All three approaches
 * The app should connect to the Google API and obtain the access token for the ***"email profile"*** scope. Please follow the instructions of your platform: [iOS](https://developers.google.com/+/mobile/ios/sign-in), [Android](https://developers.google.com/+/mobile/android/sign-in)
 * Send a POST request to the following endpoint on DSU (relative to the root url of the DSU):
 ```` http
-/google-signin
+/social-signin/google
 ````
 * **with the form parameters:**
   * **client_id**:  Your DSU Client ID
   * **client_secret**: Your DSU Client Secret 
-  * **google_access_token**: Google access token
+  * **access_token**: Google access token
 
 * Note that the client ID here is the app's DSU client ID/secret **granted by the DSU**, not the app's google client id. 
 
