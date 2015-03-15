@@ -12,7 +12,7 @@ The first approach is usually preferred for its simplicity. All three approaches
 
 ## Sign-In Using Google Access Token (**recommended**)
 * The following guide describes the procedure of signing in the DSU using the **Google Access Token** returned by Google API.
-* The app should connect to the Google API and obtain the access token for the ***"email"*** scope. Please follow the instructions of your platform: [iOS](https://developers.google.com/+/mobile/ios/sign-in), [Android](https://developers.google.com/+/mobile/android/sign-in)
+* The app should connect to the Google API and obtain the access token for the ***"email profile"*** scope. Please follow the instructions of your platform: [iOS](https://developers.google.com/+/mobile/ios/sign-in), [Android](https://developers.google.com/+/mobile/android/sign-in)
 * Send a POST request to the following endpoint on DSU (relative to the root url of the DSU):
 ```` http
 /google-signin
