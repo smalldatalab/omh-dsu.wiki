@@ -1,7 +1,10 @@
+Ohmage OMH is a batteries-included open source platform for mHealth applications. It offers cross-platform mobile apps that collect most common mHealth data, a dashboard for deploying studies, simple integration with 3rd-party services, and secure APIs, along with cross-platforms libraries.
+
 ### Open-source mobile apps made with love
   * **Ohmage** for creating and distributing (multimedia) surveys. (Android, iOS)
   * **PAM** for accurate and affect measuring. (Android, iOS)
-  * **Mobility** for zero-efort activity tracking. (Android, iOS)
+  * **Mobility** for zero-effort activity tracking. (Android, iOS)
+  * **Context** (experimental) for collecting phone usage data (Android)
 
 ### Easy integration with third-party services
   * Moves
