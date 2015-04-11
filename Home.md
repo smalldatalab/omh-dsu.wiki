@@ -23,7 +23,7 @@ Ohmage OMH, an implementation of [Open-mHealth standards](http://www.openmhealth
   * Cross-platform libraries: [Android](https://github.com/smalldatalab/android-omh-dsu-client-lib/), [iOS](https://github.com/smalldatalab/ios-omh-dsu-client-lib), and Javascript (comming soon)
 
 ### Guides
-  * [for web application developers](https://github.com/smalldatalab/omh-dsu/wiki/Guide-for-Client-Applications-Developers)
-  * [for mobile app developers](https://github.com/smalldatalab/omh-dsu/wiki/Guide-for-Mobile-Apps-Developers)
+  * [Guide for web application developers](https://github.com/smalldatalab/omh-dsu/wiki/Guide-for-Client-Applications-Developers)
+  * [Guide for mobile app developers](https://github.com/smalldatalab/omh-dsu/wiki/Guide-for-Mobile-Apps-Developers)
   * Descriptions of data: [Mobility](https://github.com/smalldatalab/omh-dsu/wiki/Mobility-Data), [PAM](https://github.com/smalldatalab/omh-dsu/wiki/PAM-Data)
   * [Guide for running your own Data Storage Unit instance](https://github.com/smalldatalab/omh-dsu/wiki/Guide-for-DSU-(Server)-Installation)
