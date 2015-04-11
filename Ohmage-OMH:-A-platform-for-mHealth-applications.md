@@ -11,7 +11,7 @@ Ohmage OMH is a batteries-included open source platform for mHealth applications
   * Fitbit
   * and more
 
-### Deploying and managing studies of any sizes
+### Managing studies of any sizes
   * Simple on-boarding process
   * Data visualizations for troubleshooting or diagnoses
   * Dashboard for study management
