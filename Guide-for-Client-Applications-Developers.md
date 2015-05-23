@@ -46,7 +46,8 @@ https://{YOUR_REDIRECT_URL}?error={ERROR_MSG}
 * The access token granted in the last section should contain the "write_data_points" scope that allows the app to write data to DSU. The data write endpoint is at ````/dsu/dataPoints```` (e.g. ````https://lifestreams.smalldata.io/dsu/dataPoints````). An app can send a POST request to the endpoint with the following parameters:
     * Headers
         * **Authorization**: "Bearer {ACCESS_TOKEN}".
-    * Request Body should contains a data point conforming to the [OMH data point format](http://www.openmhealth.org/developers/schemas/). e.g.:
+        * **Content-Type**: "application/json".
+    * Request Body should contain a data point conforming to the [OMH data point format](http://www.openmhealth.org/developers/schemas/). e.g.:
 
         ```` json
         {
