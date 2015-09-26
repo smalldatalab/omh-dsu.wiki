@@ -80,6 +80,42 @@ https://{YOUR_REDIRECT_URL}?error={ERROR_MSG}
         }
         }
         ````
+* Sample code for jquery:
+```javascript
+$.ajax({
+    type: 'POST',
+    url: "https://ohmage-omh.smalldata.io/dsu/dataPoints",
+    headers: {
+      "Authorization": "Bearer [OAUTH_ACCESS_TOKEN]",
+    },
+    data: JSON.stringify({
+      "header": {
+ 	  "id":"[UNIQUE ID FOR THE DATAPOINT]",
+          "creation_date_time": "2015-09-25T12:20:19-04:00",
+          "schema_id": {
+              "namespace": "omh",
+              "name": "yadl-monthly-survey",
+              "version": "1.0"
+          },
+          "acquisition_provenance": {
+              "source_name": "YADL",
+              "modality": "self-reported"
+          }
+      },
+      "body": {
+          "activity_name": ["walking","jumping"],
+          "activity_image": ["sleeping", "commuting"]
+      }
+    }),
+    contentType: "application/json",
+    success: function() {
+    console.log('Good');
+  },
+  error: function(e, status, error) {
+    console.log(e);
+  }
+})
+```
 * If the write succeeded, the dsu will respond with Status Code 201 (Created)
 * If there is a conflict in data point id. Status Code 409 (Conflict) will be responded.
 
