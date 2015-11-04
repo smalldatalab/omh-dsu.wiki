@@ -47,7 +47,7 @@ https://{YOUR_REDIRECT_URL}?error={ERROR_MSG}
     * Headers
         * **Authorization**: "Bearer {ACCESS_TOKEN}".
         * **Content-Type**: "application/json".
-    * Request Body should contain a data point conforming to the [OMH data point format](http://www.openmhealth.org/developers/schemas/). e.g.:
+    * Request Body should contain a data point conforming to the [OMH data point format](http://www.openmhealth.org/documentation/#/schema-docs/overview). e.g.:
 
         ```` json
         {
