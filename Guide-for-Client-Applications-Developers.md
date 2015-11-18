@@ -129,6 +129,7 @@ $.ajax({
         * **schema_version**: the schema version (e.g. "1.0")
         * **created_on_or_after** (optional): an ISO8601 datetime
         * **created_before** (optional): an ISO8601 datetime
+        * **chronological** (optional): the sorting order in time (**asc** or desc)
         * **skip** (optional): Number of records to skip
         * **limit** (optional, default=100): Maximun number of records to return
 * Sample query results
