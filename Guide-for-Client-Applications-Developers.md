@@ -16,7 +16,9 @@ https://{YOUR_REDIRECT_URL}?error={ERROR_MSG}
 ````
 * When the sign-in succeeded, the app can exchange the code for an **access token** by sending a **POST** request to ````/oauth/token```` with the following parameters:
     * Headers
-        * **Authorization**: "Basic {Base64-Encoded CLIENT_ID:CLIENT_SECRET}". For example, a client whose ID = "android-app" and Secret = "secret" should set the header as *"Basic YW5kcm9pZC1hcHA6c2VjcmV0"*
+        * **Authorization**: "Basic {Base64-Encoded CLIENT_ID:CLIENT_SECRET}". For example, a client whose ID = "android-app" and Secret = "secret" should set the header as:
+             * `"Basic " + base64Encode("android-app" + ":" + "secret")`, which is "Basic YW5kcm9pZC1hcHA6c2VjcmV0"
+
     * POST Parameters
         * **code**: the returned OAuth code.
         * **grant_type**: should always be *"authorization_code"*.
