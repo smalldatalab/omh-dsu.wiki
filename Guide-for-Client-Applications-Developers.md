@@ -236,5 +236,4 @@ $.ajax({
       * **Android Location Sensor Data** omh:location:1.0
       * **iOS Sensor Data** cornell:mobility-stream-iOS:1.0
    * PAM
-      * **iOS PAM** cornell:photographic-affect-meter-scores:1.0
-      * **Android PAM** omh:pam:1.0
+      * **iOS/Android PAM** cornell:photographic-affect-meter-scores:1.0
